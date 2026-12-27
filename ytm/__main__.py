@@ -1,6 +1,7 @@
 """Command line: python3 -m ytm <command>. Exit code 1 means the message says what to fix."""
 import argparse
 import json
+import os
 import sys
 
 from .core import YtmError, read_json, say, table
@@ -9,7 +10,6 @@ from .core import YtmError, read_json, say, table
 def _status():
     from . import api, audio, ideas, publish, radar, studio
     from .core import DATA, PACKAGES, SECRETS, blocked_channels, config
-    import os
     settings, quota = config(), read_json(DATA / "quota.json", {})
     say(f"Channel: {settings['channel_name'] or settings['status']} ({settings['channel_id'] or 'no channel_id yet'})")
     say(f"Never touched: {', '.join(blocked_channels().values()) or 'none'}")
@@ -176,6 +176,8 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except BrokenPipeError:  # output was cut short, for example by `| head`
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     except YtmError as error:
         print(f"Stopped: {error}", file=sys.stderr)
         sys.exit(1)
