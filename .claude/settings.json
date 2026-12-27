@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m ytm status)", "Bash(python3 -m ytm key)", "Bash(python3 -m ytm radar:*)", "Bash(python3 -m ytm rivals:*)",
+      "Bash(python3 -m ytm ideas:*)", "Bash(python3 -m ytm new:*)", "Bash(python3 -m ytm lint:*)", "Bash(python3 -m ytm prompts:*)",
+      "Bash(python3 -m ytm render:*)", "Bash(python3 -m ytm sheet:*)", "Bash(python3 -m ytm qa:*)", "Bash(python3 -m ytm review:*)",
+      "Bash(python3 -m ytm plan:*)", "Bash(python3 -m ytm learn:*)", "Bash(python3 -m unittest:*)"
+    ],
+    "deny": ["Read(./secrets/**)", "Edit(./secrets/**)", "Read(./.env*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash|Read|Edit|Write|NotebookEdit|mcp__.*", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"", "timeout": 10}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "mcp__.*vidiq_(outliers|trending_videos|keyword_research|channel_search|similar_channels)", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/save_research.py\"", "timeout": 10}]}
+    ]
+  }
+}

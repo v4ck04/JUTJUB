@@ -1,0 +1,16 @@
+# Credentials: never commit
+secrets/*
+!secrets/README.md
+*.pem
+client_secret*.json
+token*.json
+.env*
+# Rendered media: rebuild or store elsewhere
+packages/*/build/
+packages/*/assets/
+packages/*/*.mp4
+__pycache__/
+*.pyc
+.venv/
+data/quota.json
+packages/*/approval.json

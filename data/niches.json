@@ -1,0 +1,79 @@
+{
+  "rule-worlds": {
+    "name": "Rule-world micro-fiction (one strange rule, one price)",
+    "query": "fictional short story he has a strange power with a price",
+    "judged": {
+      "money": 4,
+      "ease": 3,
+      "policy": 5,
+      "series": 5
+    },
+    "why": "Original fiction built on one strange rule and its cost. Several small channels broke out with this independently in the same quarter, and YouTube's monetisation policy names 'a unique character and narrative you invented' as the kind of AI-assisted work it allows. The risk is the opposite of originality: reusing one storyline skeleton with the same outcome is named as not monetisable, so every episode needs its own shape."
+  },
+  "engineering-failures": {
+    "name": "Engineering mistakes and near-disasters",
+    "query": "engineering mistake disaster why it failed",
+    "judged": {
+      "money": 5,
+      "ease": 3,
+      "policy": 4,
+      "series": 5
+    },
+    "why": "One building, machine or decision that went wrong, and the exact reason. The cleanest niche in this scan: nearly every result was on topic and many came from channels with a few hundred to a few thousand subscribers. Every claim needs real sources, and disasters with victims need care."
+  },
+  "how-things-work": {
+    "name": "Hidden mechanisms of everyday objects",
+    "query": "how everyday things secretly work explained with 3D animation",
+    "judged": {
+      "money": 4,
+      "ease": 2,
+      "policy": 4,
+      "series": 5
+    },
+    "why": "Why a pen dies when dropped, what a zipper really does. Huge ceiling and steady demand, but it needs accurate cut-away 3D animation; AI images get mechanisms wrong, so production is the hard part."
+  },
+  "strange-history": {
+    "name": "Strange true stories from history",
+    "query": "strange true story from history",
+    "judged": {
+      "money": 4,
+      "ease": 4,
+      "policy": 3,
+      "series": 4
+    },
+    "why": "One bizarre, documented event per Short. Cheap to produce and easy to source, but the search is full of slideshows and quote channels, so presentation has to carry it."
+  },
+  "mysteries": {
+    "name": "Unsolved mysteries",
+    "query": "unsolved mystery explained",
+    "judged": {
+      "money": 3,
+      "ease": 4,
+      "policy": 3,
+      "series": 4
+    },
+    "why": "Reliable curiosity, but dominated by the same dozen famous cases retold. Works only with lesser-known cases and a fresh angle."
+  },
+  "what-if-science": {
+    "name": "What-if science scenarios",
+    "query": "what if science scenario what would happen",
+    "judged": {
+      "money": 4,
+      "ease": 4,
+      "policy": 2,
+      "series": 4
+    },
+    "why": "Strong demand and easy hooks, but close to saturated: six of twenty results were the same 'sun disappears' video. Interchangeable content is a monetisation risk."
+  },
+  "narrated-horror": {
+    "name": "Narrated horror stories",
+    "query": "scary horror story narrated",
+    "judged": {
+      "money": 3,
+      "ease": 4,
+      "policy": 3,
+      "series": 4
+    },
+    "why": "Small channels do break through, but much of the niche is film recaps and reused clips. Original animated horror overlaps with rule-worlds and is better treated as one tone inside it."
+  }
+}

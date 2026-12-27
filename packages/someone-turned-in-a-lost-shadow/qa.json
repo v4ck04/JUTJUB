@@ -1,0 +1,88 @@
+{
+  "checked": "2026-12-27",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Vertical 1080x1920",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "Frame rate",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "name": "Length 25-60 s",
+      "ok": true,
+      "detail": "54.6 s"
+    },
+    {
+      "name": "Phone-safe codecs",
+      "ok": true,
+      "detail": "h264/yuv420p/aac"
+    },
+    {
+      "name": "Loudness near -14 LUFS",
+      "ok": true,
+      "detail": "-14.3 LUFS"
+    },
+    {
+      "name": "No clipping",
+      "ok": true,
+      "detail": "peak -1.8 dBTP"
+    },
+    {
+      "name": "Voice starts within 0.4 s",
+      "ok": true,
+      "detail": "0.00 s"
+    },
+    {
+      "name": "Every shot has a real picture",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "No black gaps",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "No frozen picture",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "No dead air",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "Picture changes often enough",
+      "ok": true,
+      "detail": "longest shot 5.0 s, average 3.0 s"
+    },
+    {
+      "name": "Every word is captioned",
+      "ok": true,
+      "detail": "140/140"
+    },
+    {
+      "name": "Script rules",
+      "ok": true,
+      "detail": "passed"
+    },
+    {
+      "name": "Cover image",
+      "ok": true,
+      "detail": "cover.jpg under 2 MB"
+    }
+  ],
+  "warnings": [],
+  "facts": {
+    "seconds": 54.6,
+    "megabytes": 30.9,
+    "words": 140,
+    "shots": 18
+  }
+}

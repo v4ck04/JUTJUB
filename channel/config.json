@@ -1,0 +1,25 @@
+{
+  "channel_id": null,
+  "channel_name": null,
+  "handle": null,
+  "status": "new English-only channel, not created yet",
+  "language": "en",
+  "region": "US",
+  "audience_timezone": "America/New_York",
+  "niche": null,
+  "blocked_channel_ids": {
+    "UChw8SXzTaEv9hK6rpVyrTbQ": "SPIJUNKA (separate Serbian channel - this project must never publish there)"
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "voice_name": "George - warm storyteller",
+    "model": "eleven_multilingual_v2",
+    "speed": 1.04
+  },
+  "limits": {
+    "elevenlabs_credits_per_video": 4000,
+    "vidiq_credits_per_week": 20,
+    "approval_valid_days": 7
+  }
+}
