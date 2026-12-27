@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 from . import audio
 from .core import DATA, FONTS, YtmError, read_json, say
-from .studio import folder, lint, load
+from .studio import folder, lint, load, number
 
 W, H, FPS = 1080, 1920, 30
 STILLS, CLIPS = (".jpg", ".jpeg", ".png", ".webp"), (".mp4", ".mov", ".webm")
@@ -27,10 +27,18 @@ def run(command, **kwargs):
     return result
 
 
-def asset(slug, beat):
+def asset(slug, beat, kinds=CLIPS + STILLS):
+    """The beat's own numbered file (1.mp4, 01.jpg) wins over a picture it shares with other beats."""
     base = folder(slug) / "assets"
-    name = beat.get("image") or beat["id"]
-    return next((base / f"{name}{ext}" for ext in CLIPS + STILLS if (base / f"{name}{ext}").exists()), None)
+    names = [n for n in (beat["id"], number(beat), beat.get("image")) if n]
+    return next((base / f"{n}{ext}" for n in names for ext in kinds if (base / f"{n}{ext}").exists()), None)
+
+
+def framing(beat, source):
+    """Focus and zoom on a shared picture pick out a detail; a picture made for this beat is already framed."""
+    if source and beat.get("image") and source.stem != beat["image"]:
+        return {**beat, "focus": [.5, .45], "zoom": [1.0, 1.12]}
+    return beat
 
 
 def missing(slug):
@@ -236,7 +244,7 @@ def build(slug, draft=False):
         jobs, previous = [], None
         for n, beat in enumerate(script["beats"]):
             source = asset(slug, beat)
-            jobs.append((beat, str(source) if source else None, marks[n + 1] - marks[n], f"{temp}/{n:03d}.mp4", previous))
+            jobs.append((framing(beat, source), str(source) if source else None, marks[n + 1] - marks[n], f"{temp}/{n:03d}.mp4", previous))
             previous = str(source) if source and source.suffix.lower() in STILLS else None
         with multiprocessing.get_context("fork").Pool(min(4, multiprocessing.cpu_count())) as pool:
             parts = pool.map(_segment, jobs, chunksize=1)
@@ -255,8 +263,8 @@ def cover(slug):
     script = load(slug)
     choice = script["cover"]
     beat = next((b for b in script["beats"] if b["id"] == choice["beat"]), script["beats"][0])
-    source = asset(slug, beat)
-    if not source or source.suffix.lower() not in STILLS:
+    source = asset(slug, beat, STILLS)
+    if not source:
         return None
     image = _cover(Image.open(source).convert("RGB"), W, H)
     shade = Image.new("L", (1, H))

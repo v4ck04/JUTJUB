@@ -25,9 +25,9 @@ Fields to answer honestly: `realistic_ai` is true when a viewer could take AI pi
 
 ## 2. Pictures
 
-`python3 -m ytm prompts <slug>` writes `prompts.md`. Several beats can share one picture: set `"image": "clerk"` and use another `focus` and `zoom`. Seven to ten different pictures are enough for 18 beats.
+Give each beat a `picture` (full description of the frame), a `clip` (what moves; the action starts in the first second, because most shots last 2-4 s) and `refs` (numbers of the pictures to attach so faces stay the same). `python3 -m ytm prompts <slug>` then writes `prompts.md`, numbered 1, 2, 3, with a picture and a clip prompt for each. Files named `1.jpg` or `1.mp4` are used automatically; a clip wins over a picture, and the cover always uses the picture. Several beats can share one picture: set `"image": "clerk"` and use another `focus` and `zoom`. Seven to ten different pictures are enough for 18 beats.
 
-Save files as `assets/<beat id or image name>.jpg|png|mp4`, 1080x1920 or larger. Routes, cheapest first:
+Save files as `assets/<number, beat id or image name>.jpg|png|mp4`, 1080x1920 or larger. Clip sound is dropped; a clip shorter than its beat freezes on the last frame, so ask for 5 s. Routes, cheapest first:
 
 1. **The owner generates them** from `prompts.md` in any image tool they already have.
 2. **Canva** `generate-image` with `PORTRAIT_9_16`: make the main character first, then pass its media id in `imageReferences` for every other shot. At most 4 jobs at once. The Free plan's monthly AI allowance ran out after about 6 pictures. Chat previews are tiny: place the media as page backgrounds in a 1080x1920 design and export JPG.

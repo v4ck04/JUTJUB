@@ -215,6 +215,29 @@ class FakeYouTube(http.server.BaseHTTPRequestHandler):
         pass
 
 
+class NumberedFiles(unittest.TestCase):
+    def tearDown(self):
+        shutil.rmtree(core.PACKAGES, ignore_errors=True)
+
+    def test_numbered_file_wins_and_is_not_zoomed_like_a_shared_one(self):
+        value = script()
+        beat = value["beats"][0]
+        beat.update(image="shared", zoom=[1.8, 2.0], picture="A clerk at a desk", clip="He nods", refs=["2"])
+        core.write_json(core.PACKAGES / "a" / "script.json", value)
+        assets = core.PACKAGES / "a" / "assets"
+        assets.mkdir()
+        (assets / "shared.jpg").touch()
+        self.assertEqual(render.framing(beat, render.asset("a", beat))["zoom"], [1.8, 2.0])
+        for name in ("1.png", "1.mp4"):
+            (assets / name).touch()
+            self.assertEqual(render.asset("a", beat).name, name)
+        self.assertEqual(render.framing(beat, render.asset("a", beat))["zoom"], [1.0, 1.12])
+        self.assertEqual(render.asset("a", beat, render.STILLS).name, "1.png")
+        text = studio.prompts("a").read_text()
+        for expected in ("**Picture 1:** A clerk at a desk.", "**Clip 1:** He nods.", "Reference: picture 2", "## 2 - "):
+            self.assertIn(expected, text)
+
+
 class Publishing(unittest.TestCase):
     def setUp(self):
         FakeYouTube.calls, FakeYouTube.channel, FakeYouTube.body = [], NEW, b""

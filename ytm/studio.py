@@ -99,23 +99,39 @@ def lint(slug):
 
 
 def prompt_for(script, beat):
-    people = [text for name, text in script.get("characters", {}).items() if name.lower() in beat["visual"].lower()]
-    return " ".join([script["style"].rstrip(".") + ".", beat["visual"].rstrip(".") + "."] + [p.rstrip(".") + "." for p in people]
-                    + ["Vertical 9:16, main subject in the middle third, calm area in the lower third for captions. "
-                       "No text, no letters, no numbers, no watermark."])
+    """A picture prompt that stands on its own, because people paste them one at a time."""
+    subject = beat.get("picture") or beat["visual"]
+    people = [text for name, text in script.get("characters", {}).items() if name.lower() in subject.lower()]
+    return " ".join(part.rstrip(".") + "." for part in [subject, *people, script["style"]]) + (
+        " Vertical 9:16, main subject in the middle third, calm darker area in the lower third for captions. "
+        "No text, no letters, no numbers, no watermark.")
+
+
+def clip_for(beat):
+    """The movement prompt for turning that picture into a clip."""
+    moves = {"push": "Slow push in", "pull": "Slow pull back", "left": "Slow drift left", "right": "Slow drift right", "up": "Slow drift up",
+             "down": "Slow drift down", "hold": "The camera stays almost still"}
+    action = beat.get("clip") or f"{moves[beat.get('motion', 'push')]}, with subtle natural movement in the scene"
+    return (action.rstrip(".") + ". Keep the style, colours and faces exactly as in the picture. One continuous shot, no cuts, "
+            "no new people, nobody speaks, no text.")
+
+
+def number(beat):
+    """Pictures and clips are numbered 1, 2, 3 for the owner; beat ids are 01, 02, 03."""
+    return beat["id"].lstrip("0") or beat["id"]
 
 
 def prompts(slug):
     script = load(slug)
-    out = [f"# Visual prompts: {script['title']}", "",
-           "Save each result as `assets/<beat id>.jpg` (or .png/.mp4) inside this package. Generate the main character first and pass "
-           "that picture as the reference for every other shot, so faces and style stay the same.", ""]
-    motion = {"push": "slow push in", "pull": "slow pull back", "left": "drift left", "right": "drift right", "up": "drift up",
-              "down": "drift down", "hold": "almost still"}
+    out = [f"# Prompts: {script['title']}", "",
+           "Picture 1 and clip 1 belong together. Save them as `1.jpg` and `1.mp4`, `2.jpg` and `2.mp4`, and so on, in `assets/`. "
+           "Make the pictures without a reference first, then attach the named picture as the reference for the others. "
+           "For a clip, upload the picture with the same number as the first frame.", ""]
     for beat in script["beats"]:
-        out += [f"## {beat['id']} - \"{beat['say']}\"", "", "**Image:** " + prompt_for(script, beat), "",
-                f"**If making a video clip from it:** {motion[beat.get('motion', 'push')]}, about {max(seconds(beat['say']), 2):.0f} s, "
-                "one continuous shot, subtle natural movement, no cuts, no new characters.", ""]
+        refs = beat.get("refs")
+        out += [f"## {number(beat)} - \"{beat['say']}\"", ""]
+        out += [f"Reference: picture {' and '.join(refs)}", ""] if refs else []
+        out += [f"**Picture {number(beat)}:** {prompt_for(script, beat)}", "", f"**Clip {number(beat)}:** {clip_for(beat)}", ""]
     return write_text(folder(slug) / "prompts.md", "\n".join(out))
 
 
